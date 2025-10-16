@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Noticias 24 Horas">
+    <meta name="keywords" content="notícias, brasil, mundo, política, economia, esportes, tecnologia">
+    <meta name="author" content="N24Horas">
+    <title>Meu Portal - Portal de Notícias</title>
+    <style>
+        /* [Seu CSS foi mantido inalterado aqui] */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #dc2626;
+            --secondary-color: #991b1b;
+            --accent-color: #eb0101;
+            --text-color: #1f2937;
+            --text-light: #6b7280;
+            --bg-color: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-secondary);
+        }
+
+ 
+          /* Top Bar */   
+        .top-bar {
+
+            background-color: var(--text-color);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .date-time {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .weather {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .search-bar button {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        /* Breaking News Banner */
+        .breaking-news {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 1rem 0;
+            overflow: hidden;
+        }
+
+        .breaking-news-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .breaking-label {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            font-weight: 600;
+            animation: scroll 15s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Área de Conteúdo Principal (1fr) */
+        .main-content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: var(--text-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Featured News */
+        .featured-main {
+            position: relative;
+            height: 500px;
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .featured-main::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            z-index: 1;
+        }
+
+        .featured-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .featured-category {
+            display: inline-block;
+            background-color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        /* News Image */
+        .news-image {
+            width: 100%;
+            height: 180px;
+            background-color: #ccc; 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: transparent; 
+        }
+        
+        /* Regra para as outras notícias sem imagem específica */
+        .news-card:not(:has([style*="background-image"])) .news-image {
+            background-color: initial;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-category {
+            display: inline-block;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        /* ESTILOS DA FUNCIONALIDADE 'LER MAIS' (Adicionado/Modificado) */
+        .news-excerpt-short {
+             color: var(--text-color); /* Garante que o resumo curto seja visível */
+             margin-bottom: 0.5rem;
+             font-size: 1rem; /* Tamanho normal para o resumo */
+        }
+
+        .news-excerpt-long {
+            display: none; /* ESCONDE o restante do texto por padrão */
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        .news-excerpt.expanded .news-excerpt-long {
+            display: block; /* MOSTRA o texto quando a classe 'expanded' está ativa */
+        }
+        
+        .read-more-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .read-more-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* FIM DOS ESTILOS 'LER MAIS' */
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 1rem; /* Ajustado para dar espaço após o botão */
+        }
+
+        /* Sidebar e Footer (MANTIDOS) */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-section {
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .trending-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+
+        .trending-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trending-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .trending-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .trending-content p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Category Tags */
+        .category-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid var(--border-color);
+        }
+
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Newsletter */
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .newsletter-form button {
+            padding: 0.75rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .header-main {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                max-width: 100%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem 2rem;
+            }
+
+            .featured-main {
+                height: 400px;
+            }
+
+            .featured-title {
+                font-size: 1.5rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="date-time">
+                <span id="currentDate">📅 Terça-feira, 14 de Outubro de 2025</span>
+                <span id="currentTime">🕐 10:01</span>
+            </div>
+            <div class="weather">
+                <span>🌤️ Rio Grande: 24°C</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-main">
+            <a href="#" class="logo">
+                <span>📰</span> Meu Portal
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar notícias...">
+                <button>🔍 Buscar</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#politica">Política</a></li>
+                <li><a href="#economia">Economia</a></li>
+                <li><a href="#mundo">Mundo</a></li>
+                <li><a href="#esportes">Esportes</a></li>
+                <li><a href="#tecnologia">Tecnologia</a></li>
+                <li><a href="#cultura">Cultura</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="breaking-news">
+        <div class="breaking-news-content">
+            <span class="breaking-label">
+            <div class="breaking-text">
+                Governo anuncia novas medidas econômicas para estimular crédito • Chuvas intensas alertam sul do país, defesa civil mobilizada • Brasil avança em tecnologia sustentável e garante investimento estrangeiro • Petrobras eleva estimativa de produção para o próximo trimestre • Bolsa de valores atinge novo recorde histórico • Especialistas alertam para a nova variante viral
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="main-content-area">
+            <div class="featured-main" 
+                style="background-image: url('img/sustentabilidade.jpg');">
+                
+                <div class="featured-content">
+                    <span class="featured-category">⚡ DESTAQUE</span>
+                    <h2 class="featured-title">Nova política de sustentabilidade marca mudança histórica no país</h2>
+                    <div class="featured-meta">
+                        <span>📅 14 Out 2025</span>
+                        <span>✍️ Por Redação Meu Portal</span>
+                        <span>👁️ 15.2k visualizações</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title">Últimas Notícias</h3>
+            <div class="news-grid">
+                
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('img/reforma.webp');">
+                        </div>
+                    <div class="news-content">
+                        <span class="news-category">POLÍTICA</span>
+                        <h3 class="news-title">Congresso aprova reforma tributária com amplo apoio</h3>
+                        
+                        <div id="news-excerpt-1" class="news-excerpt">
+                            <p class="news-excerpt-short">Votação histórica define novos rumos para a economia brasileira com mudanças estruturais nos sistemas de impostos.</p>
+                            
+                            <p class="news-excerpt-long">A aprovação, após anos de negociações intensas, foi considerada um marco que promete simplificar a cobrança de impostos e estimular o investimento. O texto final incluiu concessões a diversos setores, garantindo o quórum necessário na Câmara e no Senado, mas gerando debates acalorados sobre os efeitos práticos na vida do cidadão e das empresas, especialmente as de pequeno porte.</p>
+                            
+                            <button class="read-more-btn" onclick="toggleReadMore(1)">Ler Mais...</button>
+                        </div>
+                        
+                        <div class="news-meta">
+                            <span>📅 Há 2 horas</span>
+                            <span>💬 124 comentários</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('img/dolar.webp');">
+                        </div>
+                    <div class="news-content">
+                        <span class="news-category">ECONOMIA</span>
+                        <h3 class="news-title">Dólar fecha em queda após anúncio do Banco Central</h3>
+                        
+                        <div id="news-excerpt-2" class="news-excerpt">
+                            <p class="news-excerpt-short">O mercado reagiu positivamente às novas medidas de controle inflacionário, fazendo a cotação da moeda americana cair 1,5%.</p>
+                            
+                            <p class="news-excerpt-long">O presidente do Banco Central detalhou um pacote de intervenções no câmbio e de ajuste na taxa básica de juros. Analistas indicam que a ação foi crucial para acalmar os investidores e dissipar a pressão de alta no câmbio, embora o cenário global ainda exija cautela para os próximos trimestres fiscais. A bolsa de valores também apresentou alta.</p>
+                            
+                            <button class="read-more-btn" onclick="toggleReadMore(2)">Ler Mais...</button>
+                        </div>
+                        
+                        <div class="news-meta">
+                            <span>📅 Há 3 horas</span>
+                            <span>💬 89 comentários</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('img/g20.png');">
+                        </div>
+                    <div class="news-content">
+                        <span class="news-category">MUNDO</span>
+                        <h3 class="news-title">Cúpula do G20 define metas climáticas ambiciosas</h3>
+                        
+                        <div id="news-excerpt-3" class="news-excerpt">
+                            <p class="news-excerpt-short">Líderes mundiais estabelecem compromissos para neutralidade de carbono até 2050, com foco em energias renováveis.</p>
+                            
+                            <p class="news-excerpt-long">O acordo foi alcançado após uma rodada final de negociações difíceis. Os países membros do G20 se comprometeram a acelerar a transição energética e a destinar fundos significativos para nações em desenvolvimento. Críticos, no entanto, alertam que as metas ainda carecem de mecanismos de fiscalização rígidos para garantir o cumprimento dentro do prazo estipulado.</p>
+                            
+                            <button class="read-more-btn" onclick="toggleReadMore(3)">Ler Mais...</button>
+                        </div>
+                        
+                        <div class="news-meta">
+                            <span>📅 Há 4 horas</span>
+                            <span>💬 203 comentários</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('img/vini.avif');">
+                    </div> 
+                    <div class="news-content">
+                        <span class="news-category">ESPORTES</span>
+                        <h3 class="news-title">Seleção Brasileira garante vaga na final do torneio</h3>
+                        
+                        <div id="news-excerpt-4" class="news-excerpt">
+                            <p class="news-excerpt-short">Com atuação dominante, Brasil vence por 3 a 0 e avança para a decisão, com destaque para o gol de Vini Jr. no primeiro tempo.</p>
+                            
+                            <p class="news-excerpt-long">O técnico utilizou uma formação tática surpreendente que desestabilizou o adversário desde o início. Além do gol de Vini Jr., Richarlison e Rodrygo completaram o placar. A final será disputada no próximo domingo contra a Argentina, reeditando um clássico que promete fortes emoções no cenário sul-americano e mundial.</p>
+                            
+                            <button class="read-more-btn" onclick="toggleReadMore(4)">Ler Mais...</button>
+                        </div>
+                        
+                        <div class="news-meta">
+                            <span>📅 Há 5 horas</span>
+                            <span>💬 567 comentários</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('img/ia.webp');">
+                    </div> 
+                    <div class="news-content">
+                        <span class="news-category">TECNOLOGIA</span>
+                        <h3 class="news-title">Startup brasileira lança IA revolucionária para educação</h3>
+                        
+                        <div id="news-excerpt-5" class="news-excerpt">
+                            <p class="news-excerpt-short">Tecnologia promete transformar aprendizado personalizado em escolas públicas com algoritmos avançados de ensino adaptativo.</p>
+                            
+                            <p class="news-excerpt-long">A plataforma de Inteligência Artificial, batizada de 'Aprender+', utiliza machine learning para identificar as dificuldades individuais de cada aluno e adaptar o conteúdo em tempo real. O projeto piloto, em parceria com o Ministério da Educação, mostrou um aumento de 20% no desempenho dos estudantes de matemática e português nos testes iniciais, gerando otimismo na área pedagógica.</p>
+                            
+                            <button class="read-more-btn" onclick="toggleReadMore(5)">Ler Mais...</button>
+                        </div>
+                        
+                        <div class="news-meta">
+                            <span>📅 Há 6 horas</span>
+                            <span>💬 156 comentários</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image" style="background-image: url('img/cinema.webp');">
+                    </div> 
+                    <div class="news-content">
+                        <span class="news-category">CULTURA</span>
+                        <h3 class="news-title">Festival de cinema brasileiro bate recorde de público</h3>
+                        
+                        <div id="news-excerpt-6" class="news-excerpt">
+                            <p class="news-excerpt-short">Evento reúne mais de 200 mil pessoas e destaca produções nacionais, fortalecendo a indústria cinematográfica local.</p>
+                            
+                            <p class="news-excerpt-long">O sucesso da 35ª edição do festival superou as expectativas, com ingressos esgotados em diversas sessões e um aumento de 40% na participação de produtores independentes. O filme "O Som do Vento" foi o grande vencedor da noite, levando o prêmio de Melhor Filme e Melhor Direção. A crítica especializada elogiou a diversidade e a qualidade das obras apresentadas.</p>
+                            
+                            <button class="read-more-btn" onclick="toggleReadMore(6)">Ler Mais...</button>
+                        </div>
+                        
+                        <div class="news-meta">
+                            <span>📅 Há 7 horas</span>
+                            <span>💬 78 comentários</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">🔥 Mais Lidas</h3>
+                <div class="trending-item">
+                    <div class="trending-number">1</div>
+                    <div class="trending-content">
+                        <h4>Presidente anuncia investimento bilionário em infraestrutura</h4>
+                        <p>📅 Há 1 hora • 👁️ 45k</p>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <div class="trending-number">2</div>
+                    <div class="trending-content">
+                        <h4>Cientistas descobrem nova espécie na Amazônia</h4>
+                        <p>📅 Há 2 horas • 👁️ 38k</p>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <div class="trending-number">3</div>
+                    <div class="trending-content">
+                        <h4>Novo recorde de energia solar gerada no país</h4>
+                        <p>📅 Há 3 horas • 👁️ 32k</p>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <div class="trending-number">4</div>
+                    <div class="trending-content">
+                        <h4>Time brasileiro conquista título internacional</h4>
+                        <p>📅 Há 4 horas • 👁️ 28k</p>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <div class="trending-number">5</div>
+                    <div class="trending-content">
+                        <h4>Vacina brasileira avança para fase final de testes</h4>
+                        <p>📅 Há 5 horas • 👁️ 25k</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">📂 Categorias</h3>
+                <div class="category-tags">
+                    <span class="tag">Política</span>
+                    <span class="tag">Economia</span>
+                    <span class="tag">Mundo</span>
+                    <span class="tag">Esportes</span>
+                    <span class="tag">Tecnologia</span>
+                    <span class="tag">Cultura</span>
+                    <span class="tag">Saúde</span>
+                    <span class="tag">Educação</span>
+                    <span class="tag">Ciência</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">📧 Newsletter</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">
+                    Receba as principais notícias diretamente no seu email!
+                </p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Seu melhor email" required>
+                    <button type="submit">Inscrever-se</button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre o Meu Portal</h3>
+                <p>Portal de notícias comprometido com informação de qualidade, independência editorial e cobertura completa dos principais acontecimentos.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">📺</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Editorias</h3>
+                <ul>
+                    <li><a href="#">Política</a></li>
+                    <li><a href="#">Economia</a></li>
+                    <li><a href="#">Mundo</a></li>
+                    <li><a href="#">Esportes</a></li>
+                    <li><a href="#">Tecnologia</a></li>
+                    <li><a href="#">Cultura</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Institucional</h3>
+                <ul>
+                    <li><a href="#">Quem Somos</a></li>
+                    <li><a href="#">Redação</a></li>
+                    <li><a href="#">Anuncie</a></li>
+                    <li><a href="#">Trabalhe Conosco</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Política Editorial</a></li>
+                    <li><a href="#">Código de Ética</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Meu Portal. Trabalho Codificação para Front-End - SENAI.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para expandir/recolher o texto da notícia
+        function toggleReadMore(newsId) {
+            const excerptContainer = document.getElementById(`news-excerpt-${newsId}`);
+            if (!excerptContainer) {
+                console.error(`Contêiner da notícia com ID news-excerpt-${newsId} não encontrado.`);
+                return;
+            }
+            
+            const button = excerptContainer.querySelector('.read-more-btn');
+
+            // Alterna a classe 'expanded' no contêiner
+            excerptContainer.classList.toggle('expanded');
+
+            // Muda o texto do botão
+            if (excerptContainer.classList.contains('expanded')) {
+                button.textContent = 'Ler Menos';
+            } else {
+                button.textContent = 'Ler Mais...';
+            }
+        }
+
+        // Toggle menu mobile
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Atualizar hora em tempo real
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('currentTime').textContent = `🕐 ${timeString}`;
+        }
+        updateTime();
+        setInterval(updateTime, 60000);
+
+        // FUNÇÃO openNews MANTIDA, MAS NÃO É MAIS CHAMADA PELO 'FEATURED-MAIN'
+        function openNews(newsId) {
+            alert(`Abrindo notícia ${newsId}!\n\nAqui você pode implementar:\n✅ Página individual da notícia\n✅ Modal com conteúdo completo\n✅ Sistema de comentários\n✅ Compartilhamento social`);
+        }
+
+        // Subscrever newsletter
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`✅ Email ${email} cadastrado com sucesso!\n\nVocê receberá as principais notícias diariamente.`);
+            event.target.reset();
+        }
+
+        // Fechar menu ao clicar em link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
